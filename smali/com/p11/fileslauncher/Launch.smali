@@ -1,6 +1,7 @@
 .class public Lcom/p11/fileslauncher/Launch;
 .super Landroid/app/Activity;
-# Opens the system Files app (DocumentsUI), whose own launcher entry Pixel ships disabled.
+# Opens the system Files app (DocumentsUI), whose own launcher entry Pixel ships disabled,
+# at the internal-storage root (the device tab) instead of its default (Downloads).
 
 .method public constructor <init>()V
     .registers 1
@@ -12,8 +13,13 @@
     .registers 5
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
     new-instance v0, Landroid/content/Intent;
-    const-string v1, "android.intent.action.MAIN"
+    const-string v1, "android.intent.action.VIEW"
     invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+    const-string v1, "content://com.android.externalstorage.documents/root/primary"
+    invoke-static {v1}, Landroid/net/Uri;->parse(Ljava/lang/String;)Landroid/net/Uri;
+    move-result-object v1
+    const-string v2, "vnd.android.document/root"
+    invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->setDataAndType(Landroid/net/Uri;Ljava/lang/String;)Landroid/content/Intent;
     const-string v1, "com.google.android.documentsui"
     const-string v2, "com.android.documentsui.files.FilesActivity"
     invoke-virtual {v0, v1, v2}, Landroid/content/Intent;->setClassName(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
